@@ -58,6 +58,10 @@ a:hover{text-decoration-thickness:3px}
 .probe .stage::after{content:"";position:absolute;inset:0;z-index:1;background:var(--sky)}
 .probe .flat{z-index:2}
 .s3d .flat{visibility:hidden}
+.flat{opacity:0;animation:flatIn 0s 3s forwards}
+@keyframes flatIn{to{opacity:1}}
+.js .flat{animation:none}
+.js.flat-now .flat{opacity:1}
 .flat{position:absolute;left:calc(var(--gut) + var(--col) + 3.5rem);top:calc(var(--top) + 2rem);width:calc(100% - 2 * var(--gut) - var(--col) - 3.5rem);height:calc(100% - var(--top) - 4.5rem);max-width:none}
 [data-step="0"] .flat{left:var(--gut);top:46%;width:calc(100% - 2 * var(--gut));height:calc(54% - 3vh)}
 .flat.pm{display:none}
@@ -222,6 +226,7 @@ footer .fine{color:#e6ece9}
 <script type="application/json" id="firm">{"name":"Hartford Roofing Co","lines":["Hartford","Roofing Co"],"phone":"(860) 555-0123","town":"Hartford","state":"CT","palette":{"sky":"#f4c63a","paint":"#1c5140","ink":"#14211e","accent":"#f4c63a","night":"#17302a"}}</script>
 <script src="../../_shared/v1/three.min.js" defer></script>
 <script src="../../_shared/v1/roofing-scene.js" defer></script>
+<noscript><style>.flat{opacity:1!important;animation:none!important}</style></noscript>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><p class="concept"><b>Concept by Targyo, not live.</b> <span>A design preview for Hartford Roofing Co. Nothing here is an offer.</span></p>

@@ -17,7 +17,7 @@
   const hex = (v, d) => (typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v) ? v : d);
   const SKY = hex(pal.sky, '#f4c63a'), PAINT = hex(pal.paint, '#1c5140'), INK = hex(pal.ink, '#14211e'), ACCENT = hex(pal.accent, '#f4c63a'), NIGHT_BG = hex(pal.night, '#17302a');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const state = (s) => { root.dataset.scene = s; };
+  const state = (s) => { root.dataset.scene = s; root.classList.toggle('flat-now', s.indexOf('static') === 0); };
 
   // ---------- Roof picker (works for the 3D roof and, through data-roof + CSS, for the static drawing); shows the chosen type's trade-offs ----------
   const ROOFS = { charcoal: '#3f4649', wood: '#7d6650', slate: '#4f5b63', metal: null };
@@ -679,6 +679,7 @@
     resize(); s = goal;
     const ready = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('800 80px Archivo'), NAME.includes('&') ? document.fonts.load('800 80px Archivo', '&') : 0]) : Promise.resolve();
     if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { [livery, wrapTex].forEach((t) => { t.repaint(); t.needsUpdate = true; }); dirty = true; });   // a late font repaints the lettering
-    Promise.race([ready, new Promise((r) => setTimeout(r, 300))]).catch(() => {}).then(() => { [livery, wrapTex].forEach((t) => { t.repaint(); t.needsUpdate = true; }); measure(); apply(); precompile(); if (forced) reveal(); else { state('probing'); startProbe(performance.now()); } requestAnimationFrame(tick); });
+    const hwGL = () => { if (/(?:^|[?&])scene=hw(?:&|$)/.test(location.search)) return true; try { const g = renderer.getContext(), e = g.getExtension('WEBGL_debug_renderer_info'); const r = e ? String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)) : ''; return !!r && !/swiftshader|llvmpipe|software|basic render|microsoft|mesa offscreen/i.test(r); } catch (_) { return false; } };
+    Promise.race([ready, new Promise((r) => setTimeout(r, 300))]).catch(() => {}).then(() => { [livery, wrapTex].forEach((t) => { t.repaint(); t.needsUpdate = true; }); measure(); apply(); precompile(); if (forced || hwGL()) reveal(); else { state('probing'); startProbe(performance.now()); } requestAnimationFrame(tick); });
   }
 })();

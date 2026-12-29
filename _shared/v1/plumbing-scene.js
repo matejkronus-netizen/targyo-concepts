@@ -21,7 +21,7 @@
   const PAINT = hex(pal.paint, '#7e3f20'), LETTER = hex(pal.letter, '#ffffff'), BAND = hex(pal.band, '#ffffff'), BANDINK = hex(pal.bandink, '#14202a');
   const MARK = hex(pal.mark, '#7e3f20'), INK = hex(pal.ink, '#14202a'), ACCENT = hex(pal.accent, '#c27a45'), HAZE_BG = hex(pal.haze, '#d6e0e3'), WATER = hex(pal.water, '#2a6fb0');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const state = (s) => { root.dataset.scene = s; };
+  const state = (s) => { root.dataset.scene = s; root.classList.toggle('flat-now', s.indexOf('static') === 0); };
 
   // ---------- Static drawing states: while the 3D scene is not showing, the flat drawing shows the state of the step being read (no animation) ----------
   const story0 = $('story'), stage0 = $('stage'), panels0 = story0 ? [...story0.querySelectorAll('.panel')] : [];
@@ -721,6 +721,7 @@
     const ready = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('800 80px Archivo'), document.fonts.load('expanded 800 80px Archivo'), document.fonts.load('semi-condensed 700 40px Archivo'), NAME.includes('&') ? document.fonts.load('800 80px Archivo', '&') : 0]) : Promise.resolve();
     const letter = () => { [livery, tagTex].forEach((t) => { t.repaint(); t.needsUpdate = true; }); dirty = true; sideDirty = true; };
     if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', letter);
-    Promise.race([ready, new Promise((r) => setTimeout(r, 300))]).catch(() => {}).then(() => { letter(); measure(); apply(); precompile(); if (forced) reveal(); else { state('probing'); startProbe(performance.now()); } requestAnimationFrame(tick); });
+    const hwGL = () => { if (/(?:^|[?&])scene=hw(?:&|$)/.test(location.search)) return true; try { const g = renderer.getContext(), e = g.getExtension('WEBGL_debug_renderer_info'); const r = e ? String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)) : ''; return !!r && !/swiftshader|llvmpipe|software|basic render|microsoft|mesa offscreen/i.test(r); } catch (_) { return false; } };
+    Promise.race([ready, new Promise((r) => setTimeout(r, 300))]).catch(() => {}).then(() => { letter(); measure(); apply(); precompile(); if (forced || hwGL()) reveal(); else { state('probing'); startProbe(performance.now()); } requestAnimationFrame(tick); });
   }
 })();

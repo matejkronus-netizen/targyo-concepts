@@ -56,6 +56,10 @@ a:hover{text-decoration-thickness:3px}
 .probe .stage::after{content:"";position:absolute;inset:0;z-index:1;background:var(--haze)}
 .probe .flat{z-index:2}
 .s3d .flat{visibility:hidden}
+.flat{opacity:0;animation:flatIn 0s 3s forwards}
+@keyframes flatIn{to{opacity:1}}
+.js .flat{animation:none}
+.js.flat-now .flat{opacity:1}
 .flat{position:absolute;left:calc(var(--gut) + var(--col) + 3rem);top:calc(var(--top) + 1.5rem);width:calc(100% - 2 * var(--gut) - var(--col) - 3rem);height:calc(100% - var(--top) - 3rem);max-width:none;overflow:hidden}
 .flat.pm{display:none}
 .flat .cam{transform-origin:0 0}
@@ -199,6 +203,7 @@ footer a[href^="tel:"]{white-space:nowrap}
 <script type="application/json" id="firm">{"name":"Hartford Plumbing Co","lines":["Hartford","Plumbing Co"],"phone":"(860) 555-0123","town":"Hartford","state":"CT","palette":{"haze":"#d6e0e3","paint":"#7e3f20","letter":"#ffffff","band":"#ffffff","bandink":"#14202a","mark":"#7e3f20","ink":"#14202a","accent":"#c27a45","water":"#2a6fb0","paper":"#f3f5f4"}}</script>
 <script src="../../_shared/v1/three.min.js" defer></script>
 <script src="../../_shared/v1/plumbing-scene.js" defer></script>
+<noscript><style>.flat{opacity:1!important;animation:none!important}</style></noscript>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><p class="concept"><b>Concept by Targyo, not live.</b> <span>A design preview for Hartford Plumbing Co. Nothing here is an offer.</span></p>
